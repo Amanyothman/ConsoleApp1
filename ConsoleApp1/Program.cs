@@ -1,113 +1,17 @@
 ﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 
-IConfiguration configuration = new ConfigurationBuilder()
-    .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
-    .Build();
+var builder = Host.CreateApplicationBuilder(args);
 
-Console.WriteLine($"Environment: {configuration["Environment"]}");
-Console.WriteLine($"Greeting: {configuration["Greeting"]}");
+var appSettings = builder.Configuration.GetSection("AppSettings").Get<AppSettings>()!;
 
-Console.WriteLine("Hello, World from c# app! 001 ...10");
-Console.WriteLine("Hello, World from c# app! 002 ...11");
-Console.WriteLine("Hello, World from c# app! 003 ...12");
-Console.WriteLine("Hello, World from c# app! 004");
-Console.WriteLine("Hello, World from c# app! 005");
-Console.WriteLine("Hello, World from c# app! 006");
-Console.WriteLine("Hello, World from c# app! 007");
-Console.WriteLine("Hello, World from c# app! 008 ...10");
-Console.WriteLine("Hello, World from c# app! 009 ...11");
-Console.WriteLine("Hello, World from c# app! 010 ...12");
-Console.WriteLine("Hello, World from c# app! 011");
-Console.WriteLine("Hello, World from c# app! 012");
-Console.WriteLine("Hello, World from c# app! 013999999999999999999999999");
-Console.WriteLine("Hello, World from c# app! 014");
-Console.WriteLine("Hello, World from c# app! 015  .....");
-Console.WriteLine("Hello, World from c# app! 016");
-Console.WriteLine("Hello, World from c# app! 017");
-Console.WriteLine("Hello, World from c# app! 018");
-Console.WriteLine("Hello, World from c# app! 019");
-Console.WriteLine("Hello, World from c# app! 020");
-Console.WriteLine("Hello, World from c# app! 021");
-Console.WriteLine("Hello, World from c# app! 022");
-Console.WriteLine("Hello, World from c# app! 023");
-Console.WriteLine("Hello, World from c# app! 024");
-Console.WriteLine("Hello, World from c# app! 025");
-Console.WriteLine("Hello, World from c# app! 026");
-Console.WriteLine("Hello, World from c# app! 027");
-Console.WriteLine("Hello, World from c# app! 028");
-Console.WriteLine("Hello, World from c# app! 029");
-Console.WriteLine("Hello, World from c# app! 030");
-Console.WriteLine("Hello, World from c# app! 031");
-Console.WriteLine("Hello, World from c# app! 032");
-Console.WriteLine("Hello, World from c# app! 033");
-Console.WriteLine("Hello, World from c# app! 034");
-Console.WriteLine("Hello, World from c# app! 035");
-Console.WriteLine("Hello, World from c# app! 036");
-Console.WriteLine("Hello, World from c# app! 037");
-Console.WriteLine("Hello, World from c# app! 038");
-Console.WriteLine("Hello, World from c# app! 039");
-Console.WriteLine("Hello, World from c# app! 040");
-Console.WriteLine("Hello, World from c# app! 041");
-Console.WriteLine("Hello, World from c# app! 042");
-Console.WriteLine("Hello, World from c# app! 043");
-Console.WriteLine("Hello, World from c# app! 044");
-Console.WriteLine("Hello, World from c# app! 045");
-Console.WriteLine("Hello, World from c# app! 046");
-Console.WriteLine("Hello, World from c# app! 047");
-Console.WriteLine("Hello, World from c# app! 048");
-Console.WriteLine("Hello, World from c# app! 049");
-Console.WriteLine("Hello, World from c# app! 050");
-Console.WriteLine("Hello, World from c# app! 051");
-Console.WriteLine("Hello, World from c# app! 052");
-Console.WriteLine("Hello, World from c# app! 053");
-Console.WriteLine("Hello, World from c# app! 054");
-Console.WriteLine("Hello, World from c# app! 055");
-Console.WriteLine("Hello, World from c# app! 056");
-Console.WriteLine("Hello, World from c# app! 057");
-Console.WriteLine("Hello, World from c# app! 058");
-Console.WriteLine("Hello, World from c# app! 059");
-Console.WriteLine("Hello, World from c# app! 060");
-Console.WriteLine("Hello, World from c# app! 061");
-Console.WriteLine("Hello, World from c# app! 062");
-Console.WriteLine("Hello, World from c# app! 063");
-Console.WriteLine("Hello, World from c# app! 064");
-Console.WriteLine("Hello, World from c# app! 065");
-Console.WriteLine("Hello, World from c# app! 066");
-Console.WriteLine("Hello, World from c# app! 067");
-Console.WriteLine("Hello, World from c# app! 068");
-Console.WriteLine("Hello, World from c# app! 069");
-Console.WriteLine("Hello, World from c# app! 070");
-Console.WriteLine("Hello, World from c# app! 071");
-Console.WriteLine("Hello, World from c# app! 072");
-Console.WriteLine("Hello, World from c# app! 073");
-Console.WriteLine("Hello, World from c# app! 074");
-Console.WriteLine("Hello, World from c# app! 075");
-Console.WriteLine("Hello, World from c# app! 076 zzzzzzzzzz");
-Console.WriteLine("Hello, World from c# app! 077");
-Console.WriteLine("Hello, World from c# app! 078");
-Console.WriteLine("Hello, World from c# app! 079");
-Console.WriteLine("Hello, World from c# app! 080");
-Console.WriteLine("Hello, World from c# app! 081");
-Console.WriteLine("Hello, World from c# app! 082");
-Console.WriteLine("Hello, World from c# app! 083");
-Console.WriteLine("Hello, World from c# app! 084");
-Console.WriteLine("Hello, World from c# app! 085  ..... No one touches this line");
-Console.WriteLine("Hello, World from c# app! 086");
-Console.WriteLine("Hello, World from c# app! 087");
-Console.WriteLine("Hello, World from c# app! 088");
-Console.WriteLine("Hello, World from c# app! 089");
-Console.WriteLine("Hello, World from c# app! 0909999999999999999999");
-Console.WriteLine("Hello, World from c# app! 091 zzzzzzzzzzz");
-Console.WriteLine("Hello, World from c# app! 092");
-Console.WriteLine("Hello, World from c# app! 093");
-Console.WriteLine("Hello, World from c# app! 094");
-Console.WriteLine("Hello, World from c# app! 095");
-Console.WriteLine("Hello, World from c# app! 096");
-Console.WriteLine("Hello, World from c# app! 097");
-Console.WriteLine("Hello, World from c# app! 098");
-Console.WriteLine("Hello, World from c# app! 099999999999999999999");
-Console.WriteLine("Hello, World from c# app! 100");
-Console.WriteLine("Hello, World from c# app! 101");
-Console.WriteLine("Hello, World from c# app! 102");
-Console.WriteLine("Hello, World from c# app! 103 zzzzzzzzzzzz");
+Console.WriteLine($"Environment: {appSettings.EnvironmentName}");
+Console.WriteLine($"Greeting: {appSettings.Greeting}");
+
+public sealed class AppSettings
+{
+    public string ConnectionString { get; set; } = string.Empty;
+    public string EnvironmentName { get; set; } = string.Empty;
+    public string Greeting { get; set; } = string.Empty;
+}
+
