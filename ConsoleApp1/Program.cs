@@ -1,4 +1,14 @@
-﻿Console.WriteLine("Hello, World from c# app! 001 ...10");
+﻿using Microsoft.Extensions.Configuration;
+
+IConfiguration configuration = new ConfigurationBuilder()
+    .SetBasePath(AppContext.BaseDirectory)
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
+    .Build();
+
+Console.WriteLine($"Environment: {configuration["Environment"]}");
+Console.WriteLine($"Greeting: {configuration["Greeting"]}");
+
+Console.WriteLine("Hello, World from c# app! 001 ...10");
 Console.WriteLine("Hello, World from c# app! 002 ...11");
 Console.WriteLine("Hello, World from c# app! 003 ...12");
 Console.WriteLine("Hello, World from c# app! 004");
