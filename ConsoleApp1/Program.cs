@@ -16,9 +16,12 @@ Console.WriteLine($"Max Number: {appSettings.MaxNumber}");
 var p = new Person();
 p.Id = 100;
 p.Age = 30;
-p.Name = "Alice";
+p.FirstName = "Alice";
+p.LastName = "Ali";
+p.DateOfBirth = new DateOnly(2008, 1, 1);
 
-Console.WriteLine($"Person: Id={p.Id}, Name={p.Name}, Age={p.Age}");
+Console.WriteLine($"Person: Id={p.Id}, First Name={p.FirstName}, Age={p.Age}");
+Console.WriteLine($"DoB: {p.DateOfBirth}");
 public sealed class AppSettings
 {
     public string Password { get; set; } = string.Empty;
