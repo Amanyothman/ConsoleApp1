@@ -20,6 +20,7 @@ p.FirstName = "Alice";
 p.LastName = "Ali";
 p.DateOfBirth = new DateOnly(2008, 1, 1);
 p.Nationality = "Syrian";
+p.PlaceOfBirth = "Damascus";
 
 Console.WriteLine($"Person: Id={p.Id}, First Name={p.FirstName}, Age={p.Age}");
 Console.WriteLine($"DoB: {p.DateOfBirth}");
